@@ -1,0 +1,275 @@
+<div id="venqar-store-{{ section.id }}" class="venqar-store">
+  <div class="vq-topbar">
+    {{ section.settings.announcement | escape }}
+  </div>
+
+  <header class="vq-header">
+    <button class="vq-menu-btn" type="button" aria-label="Apri menu" aria-expanded="false">☰</button>
+    <a class="vq-logo" href="{{ routes.root_url }}">VÉNQAR<span>.</span></a>
+    <nav class="vq-nav" aria-label="Menu principale">
+      <a href="/collections/abbigliamento-uomo">UOMO</a>
+      <a href="/collections/abbigliamento-donna">DONNA</a>
+      <a href="/collections/sportivo">SPORT</a>
+      <a href="/collections/gioielli">GIOIELLI</a>
+      <a href="/collections/borse">BORSE</a>
+      <a href="/collections/accessori">ACCESSORI</a>
+    </nav>
+    <div class="vq-actions">
+      <a href="{{ routes.search_url }}" aria-label="Cerca">⌕</a>
+      <a href="{{ routes.account_url }}" aria-label="Account">♙</a>
+      <a href="{{ routes.cart_url }}" aria-label="Carrello">♧</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="vq-hero" style="--vq-hero-image: url('{{ section.settings.hero_image | image_url: width: 2000 }}')">
+      <div class="vq-hero-content">
+        <span class="vq-eyebrow">{{ section.settings.hero_eyebrow | escape }}</span>
+        <h1>{{ section.settings.hero_title | escape | newline_to_br }}</h1>
+        <p>{{ section.settings.hero_text | escape }}</p>
+        <a class="vq-button" href="{{ section.settings.hero_link }}">
+          {{ section.settings.hero_button | escape }} <span>→</span>
+        </a>
+      </div>
+      <div class="vq-hero-note">VÉNQAR / EST. 2026</div>
+    </section>
+
+    <section class="vq-benefits">
+      <span>✦ MODERN FASHION</span>
+      <span>✦ NEW ARRIVALS</span>
+      <span>✦ EVERYDAY STYLE</span>
+      <span>✦ VÉNQAR COLLECTION</span>
+    </section>
+
+    <section class="vq-section">
+      <div class="vq-heading">
+        <div>
+          <span class="vq-eyebrow">EXPLORE VÉNQAR</span>
+          <h2>SHOP BY <i>CATEGORY.</i></h2>
+        </div>
+        <a href="/collections/all">VEDI TUTTO →</a>
+      </div>
+
+      <div class="vq-categories">
+        {% assign category_handles = "abbigliamento-uomo,abbigliamento-donna,sportivo,gioielli,borse,scarpe,accessori" | split: "," %}
+        {% assign category_names = "UOMO,DONNA,SPORTIVO,GIOIELLI,BORSE,SCARPE,ACCESSORI" | split: "," %}
+        {% for handle in category_handles %}
+          {% assign cat = collections[handle] %}
+          <a class="vq-category" href="/collections/{{ handle }}">
+            {% if cat.image %}
+              <img src="{{ cat.image | image_url: width: 900 }}" alt="{{ category_names[forloop.index0] | escape }}" loading="lazy">
+            {% elsif cat.products.first.featured_image %}
+              <img src="{{ cat.products.first.featured_image | image_url: width: 900 }}" alt="{{ category_names[forloop.index0] | escape }}" loading="lazy">
+            {% else %}
+              <div class="vq-placeholder">{{ category_names[forloop.index0] }}</div>
+            {% endif %}
+            <div class="vq-category-label">
+              <span>{{ category_names[forloop.index0] }}</span><span>↗</span>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="vq-feature" style="--vq-feature-image: url('{{ section.settings.feature_image | image_url: width: 1800 }}')">
+      <div>
+        <span class="vq-eyebrow">YOUR STYLE STARTS HERE</span>
+        <h2>MORE THAN<br>JUST <i>FASHION.</i></h2>
+        <p>Scopri capi e accessori pensati per accompagnare ogni tuo momento.</p>
+        <a class="vq-button" href="/collections/all">ACQUISTA ORA →</a>
+      </div>
+    </section>
+
+    <section class="vq-section">
+      <div class="vq-heading">
+        <div>
+          <span class="vq-eyebrow">JUST DROPPED</span>
+          <h2>NEW <i>ARRIVALS.</i></h2>
+        </div>
+        <a href="/collections/novita">VEDI TUTTO →</a>
+      </div>
+
+      <div class="vq-products">
+        {% assign featured = collections['novita'] %}
+        {% if featured != blank and featured.products.size > 0 %}
+          {% for product in featured.products limit: 8 %}
+            <article class="vq-product">
+              <a href="{{ product.url }}" class="vq-product-image">
+                {% if product.featured_image %}
+                  <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title | escape }}" loading="lazy">
+                {% endif %}
+                {% unless product.available %}<span class="vq-tag">ESAURITO</span>{% endunless %}
+              </a>
+              <div class="vq-product-info">
+                <a href="{{ product.url }}" class="vq-product-title">{{ product.title | escape }}</a>
+                <span>{{ product.price | money }}</span>
+              </div>
+              {% if product.available %}
+                {% form 'product', product, class: 'vq-product-form' %}
+                  <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                  <button class="vq-add" type="submit">AGGIUNGI AL CARRELLO +</button>
+                {% endform %}
+              {% endif %}
+            </article>
+          {% endfor %}
+        {% else %}
+          <p class="vq-empty">I nuovi arrivi appariranno qui quando aggiungerai prodotti alla collezione “novita”.</p>
+        {% endif %}
+      </div>
+    </section>
+
+    <section class="vq-promo" style="--vq-promo-image: url('{{ section.settings.promo_image | image_url: width: 1800 }}')">
+      <div>
+        <span class="vq-eyebrow">THE VÉNQAR SELECTION</span>
+        <h2>FIND YOUR<br><i>OWN LOOK.</i></h2>
+        <a class="vq-button" href="/collections/all">EXPLORE NOW →</a>
+      </div>
+    </section>
+
+    <section class="vq-newsletter">
+      <span class="vq-eyebrow">STAY IN THE LOOP</span>
+      <h2>BE PART OF <i>VÉNQAR.</i></h2>
+      <p>Iscriviti per scoprire novità, collezioni e offerte.</p>
+      {% form 'customer', class: 'vq-newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" placeholder="La tua email" required aria-label="La tua email">
+        <button type="submit">ISCRIVITI →</button>
+      {% endform %}
+    </section>
+  </main>
+
+  <footer class="vq-footer">
+    <a class="vq-logo" href="{{ routes.root_url }}">VÉNQAR<span>.</span></a>
+    <p>Fashion is an identity.</p>
+    <div class="vq-footer-links">
+      <a href="/pages/contact">CONTATTI</a>
+      <a href="/policies/privacy-policy">PRIVACY</a>
+      <a href="/policies/refund-policy">RESI</a>
+      <a href="/policies/shipping-policy">SPEDIZIONI</a>
+      <a href="/policies/terms-of-service">TERMINI</a>
+    </div>
+    <small>© {{ 'now' | date: '%Y' }} VÉNQAR. ALL RIGHTS RESERVED.</small>
+  </footer>
+</div>
+
+<style>
+#venqar-store-{{ section.id }}{--black:#111;--cream:#f5f3ef;--beige:#c8bdaa;color:var(--black);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+#venqar-store-{{ section.id }} *{box-sizing:border-box}
+#venqar-store-{{ section.id }} a{color:inherit;text-decoration:none}
+#venqar-store-{{ section.id }} .vq-topbar{background:#111;color:#fff;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}
+#venqar-store-{{ section.id }} .vq-header{min-height:76px;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;background:#fff;gap:20px;position:relative;z-index:5}
+#venqar-store-{{ section.id }} .vq-logo{font-size:29px;font-weight:900;letter-spacing:5px}
+#venqar-store-{{ section.id }} .vq-logo span{color:#b6a78e}
+#venqar-store-{{ section.id }} .vq-nav{display:flex;gap:22px}
+#venqar-store-{{ section.id }} .vq-nav a,#venqar-store-{{ section.id }} .vq-footer-links a{font-size:10px;letter-spacing:1.3px;font-weight:bold}
+#venqar-store-{{ section.id }} .vq-nav a:hover,#venqar-store-{{ section.id }} .vq-footer-links a:hover{opacity:.5}
+#venqar-store-{{ section.id }} .vq-actions{display:flex;gap:17px;font-size:23px}
+#venqar-store-{{ section.id }} .vq-menu-btn{display:none;background:none;border:0;font-size:23px;cursor:pointer}
+#venqar-store-{{ section.id }} .vq-hero{min-height:570px;display:flex;align-items:center;padding:8%;position:relative;color:#fff;background-image:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.08)),var(--vq-hero-image);background-color:#555;background-position:center;background-size:cover}
+#venqar-store-{{ section.id }} .vq-hero-content{animation:vqEnter-{{ section.id }} .9s ease both}
+#venqar-store-{{ section.id }} .vq-eyebrow{font-size:10px;letter-spacing:3px;font-weight:bold}
+#venqar-store-{{ section.id }} .vq-hero h1{font-size:clamp(55px,9vw,110px);line-height:.92;letter-spacing:-5px;margin:22px 0}
+#venqar-store-{{ section.id }} h1 i,#venqar-store-{{ section.id }} h2 i{font-family:Georgia,serif;font-weight:400}
+#venqar-store-{{ section.id }} .vq-hero p{font-size:15px;letter-spacing:1px;margin-bottom:32px}
+#venqar-store-{{ section.id }} .vq-button{display:inline-flex;gap:35px;align-items:center;background:#fff;color:#111;padding:17px 23px;font-size:10px;letter-spacing:1.5px;font-weight:bold;transition:.3s}
+#venqar-store-{{ section.id }} .vq-button:hover{background:#c8bdaa;transform:translateY(-3px)}
+#venqar-store-{{ section.id }} .vq-hero-note{position:absolute;bottom:25px;right:5%;font-size:10px;letter-spacing:2px}
+#venqar-store-{{ section.id }} .vq-benefits{display:flex;justify-content:space-around;flex-wrap:wrap;gap:15px;padding:23px 10px;background:#f5f3ef;font-size:9px;letter-spacing:1.5px}
+#venqar-store-{{ section.id }} .vq-section{padding:85px 5%}
+#venqar-store-{{ section.id }} .vq-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px;gap:15px}
+#venqar-store-{{ section.id }} .vq-heading h2,#venqar-store-{{ section.id }} .vq-newsletter h2{font-size:clamp(30px,5vw,53px);letter-spacing:-2px;margin:12px 0 0}
+#venqar-store-{{ section.id }} .vq-heading>a{font-size:10px;letter-spacing:1px}
+#venqar-store-{{ section.id }} .vq-categories{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+#venqar-store-{{ section.id }} .vq-category{position:relative;overflow:hidden;background:#eee;min-height:260px}
+#venqar-store-{{ section.id }} .vq-category:nth-child(1),#venqar-store-{{ section.id }} .vq-category:nth-child(2){grid-column:span 2}
+#venqar-store-{{ section.id }} .vq-category img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block;transition:transform .7s}
+#venqar-store-{{ section.id }} .vq-category:hover img{transform:scale(1.07)}
+#venqar-store-{{ section.id }} .vq-placeholder{min-height:260px;display:grid;place-items:center;background:#eee;font-size:24px}
+#venqar-store-{{ section.id }} .vq-category-label{position:absolute;bottom:0;left:0;right:0;display:flex;justify-content:space-between;padding:20px;color:#fff;font-size:13px;letter-spacing:2px;font-weight:bold;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+#venqar-store-{{ section.id }} .vq-feature{padding:90px 8%;min-height:400px;color:#fff;display:flex;align-items:center;background-image:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.1)),var(--vq-feature-image);background-color:#555;background-position:center;background-size:cover}
+#venqar-store-{{ section.id }} .vq-feature h2,#venqar-store-{{ section.id }} .vq-promo h2{font-size:clamp(45px,7vw,75px);line-height:.95;letter-spacing:-3px;margin:20px 0}
+#venqar-store-{{ section.id }} .vq-feature p{max-width:350px;line-height:1.8;margin-bottom:25px}
+#venqar-store-{{ section.id }} .vq-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+#venqar-store-{{ section.id }} .vq-product-image{display:block;position:relative;background:#f5f3ef;overflow:hidden;aspect-ratio:3/4}
+#venqar-store-{{ section.id }} .vq-product-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+#venqar-store-{{ section.id }} .vq-product:hover img{transform:scale(1.05)}
+#venqar-store-{{ section.id }} .vq-product-info{display:flex;justify-content:space-between;gap:8px;padding:13px 0;font-size:12px}
+#venqar-store-{{ section.id }} .vq-product-title{font-weight:bold}
+#venqar-store-{{ section.id }} .vq-add{width:100%;padding:13px;background:#111;color:#fff;border:1px solid #111;cursor:pointer;font-size:10px;letter-spacing:1px;transition:.3s}
+#venqar-store-{{ section.id }} .vq-add:hover{background:#c8bdaa;color:#111}
+#venqar-store-{{ section.id }} .vq-tag{position:absolute;top:10px;left:10px;background:#fff;padding:7px;font-size:9px}
+#venqar-store-{{ section.id }} .vq-empty{grid-column:1/-1;color:#777}
+#venqar-store-{{ section.id }} .vq-promo{min-height:400px;display:flex;align-items:center;padding:8%;color:#fff;background-image:linear-gradient(90deg,rgba(0,0,0,.65),transparent),var(--vq-promo-image);background-color:#555;background-position:center;background-size:cover}
+#venqar-store-{{ section.id }} .vq-newsletter{background:#f5f3ef;text-align:center;padding:80px 20px}
+#venqar-store-{{ section.id }} .vq-newsletter p{color:#666;font-size:13px}
+#venqar-store-{{ section.id }} .vq-newsletter-form{display:flex;max-width:450px;margin:30px auto 0;border-bottom:1px solid #111}
+#venqar-store-{{ section.id }} .vq-newsletter-form input{flex:1;min-width:0;background:transparent;border:0;padding:15px;outline:none}
+#venqar-store-{{ section.id }} .vq-newsletter-form button{background:none;border:0;font-size:10px;font-weight:bold;letter-spacing:1px;cursor:pointer}
+#venqar-store-{{ section.id }} .vq-footer{background:#111;color:#fff;text-align:center;padding:55px 20px}
+#venqar-store-{{ section.id }} .vq-footer p{color:#aaa;font-size:12px}
+#venqar-store-{{ section.id }} .vq-footer-links{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;margin:30px 0}
+#venqar-store-{{ section.id }} .vq-footer small{font-size:9px;color:#888;letter-spacing:1px}
+@keyframes vqEnter-{{ section.id }}{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){#venqar-store-{{ section.id }} .vq-nav{gap:12px}#venqar-store-{{ section.id }} .vq-nav a{font-size:9px}#venqar-store-{{ section.id }} .vq-products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#venqar-store-{{ section.id }} .vq-header{min-height:65px;padding:12px 5%}#venqar-store-{{ section.id }} .vq-menu-btn{display:block}#venqar-store-{{ section.id }} .vq-logo{font-size:22px;letter-spacing:3px}#venqar-store-{{ section.id }} .vq-nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:22px;flex-direction:column;gap:20px;box-shadow:0 10px 15px #0001}#venqar-store-{{ section.id }} .vq-nav.vq-open{display:flex}#venqar-store-{{ section.id }} .vq-actions{gap:10px;font-size:19px}#venqar-store-{{ section.id }} .vq-hero{min-height:480px;padding:9% 6%}#venqar-store-{{ section.id }} .vq-hero h1{letter-spacing:-3px}#venqar-store-{{ section.id }} .vq-section{padding:55px 5%}#venqar-store-{{ section.id }} .vq-categories{grid-template-columns:repeat(2,1fr)}#venqar-store-{{ section.id }} .vq-category:nth-child(1),#venqar-store-{{ section.id }} .vq-category:nth-child(2){grid-column:span 1}#venqar-store-{{ section.id }} .vq-category,#venqar-store-{{ section.id }} .vq-category img{min-height:200px}#venqar-store-{{ section.id }} .vq-feature,#venqar-store-{{ section.id }} .vq-promo{min-height:350px}#venqar-store-{{ section.id }} .vq-benefits{font-size:8px}#venqar-store-{{ section.id }} .vq-heading>a{font-size:9px}#venqar-store-{{ section.id }} .vq-footer-links{gap:15px}}
+</style>
+
+<script>
+(function(){
+  var store = document.getElementById('venqar-store-{{ section.id }}');
+  if (!store || store.dataset.initialized) return;
+  store.dataset.initialized = 'true';
+  var menu = store.querySelector('.vq-menu-btn');
+  var nav = store.querySelector('.vq-nav');
+  if (menu && nav) {
+    menu.addEventListener('click', function(){
+      var opened = nav.classList.toggle('vq-open');
+      menu.textContent = opened ? '✕' : '☰';
+      menu.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+    nav.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){
+        nav.classList.remove('vq-open');
+        menu.textContent = '☰';
+        menu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.animate(
+            [{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:650,easing:'ease-out',fill:'both'}
+          );
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    store.querySelectorAll('.vq-section,.vq-feature,.vq-promo,.vq-newsletter').forEach(function(el){observer.observe(el);});
+  }
+})();
+</script>
+
+{% schema %}
+{
+  "name": "VÉNQAR Store",
+  "tag": "section",
+  "class": "section-venqar-store",
+  "settings": [
+    {"type":"text","id":"announcement","label":"Testo barra superiore","default":"SPEDIZIONE DISPONIBILE · SCOPRI LA NUOVA COLLEZIONE"},
+    {"type":"image_picker","id":"hero_image","label":"Immagine banner principale"},
+    {"type":"text","id":"hero_eyebrow","label":"Sottotitolo banner","default":"THE NEW COLLECTION"},
+    {"type":"textarea","id":"hero_title","label":"Titolo banner","default":"DEFINE\nYOUR STYLE."},
+    {"type":"text","id":"hero_text","label":"Descrizione banner","default":"Il tuo stile. Le tue regole. La tua identità."},
+    {"type":"text","id":"hero_button","label":"Testo pulsante banner","default":"SCOPRI LA COLLEZIONE"},
+    {"type":"url","id":"hero_link","label":"Link pulsante banner"},
+    {"type":"image_picker","id":"feature_image","label":"Immagine sezione centrale"},
+    {"type":"image_picker","id":"promo_image","label":"Immagine banner finale"}
+  ],
+  "presets": [
+    {"name":"VÉNQAR Store"}
+  ]
+}
+{% endschema %}

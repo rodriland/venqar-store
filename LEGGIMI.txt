@@ -1,0 +1,32 @@
+VÉNQAR – Shopify theme section
+
+INSTALLAZIONE (meglio da computer; da iPhone usa Safari in modalità “Sito desktop”):
+
+1. Shopify Admin → Negozio online → Temi.
+2. Sul tema che vuoi modificare: … → Modifica codice.
+3. Apri la cartella Sections.
+4. Crea un nuovo file/sezione chiamato venqar-store.
+   Se non trovi “Add a new section”, cerca il piccolo + accanto a Sections.
+5. Apri il file appena creato, seleziona tutto il contenuto e incolla il contenuto
+   del file sections/venqar-store.liquid incluso in questo ZIP.
+6. Salva.
+7. Torna a Negozio online → Temi → Personalizza.
+8. Nella homepage scegli “Aggiungi sezione” → “VÉNQAR Store”.
+9. Salva e usa le impostazioni della sezione per caricare le immagini dei banner.
+
+COLLEZIONI DA CREARE (Prodotti → Collezioni):
+- Abbigliamento Uomo: handle abbigliamento-uomo
+- Abbigliamento Donna: handle abbigliamento-donna
+- Sportivo: handle sportivo
+- Gioielli: handle gioielli
+- Borse: handle borse
+- Scarpe: handle scarpe
+- Accessori: handle accessori
+- Novità: handle novita
+
+IMPORTANTE:
+- Il file è una sezione Liquid per un tema Shopify, non un file JavaScript autonomo.
+- I prodotti nella sezione “New Arrivals” provengono dalla collezione “novita”.
+- Le categorie si collegano agli handle indicati sopra.
+- Le immagini dei banner si impostano dall’editor del tema dopo aver aggiunto la sezione.
+- Prima di modificare il tema pubblicato, duplica il tema per avere una copia di sicurezza.
